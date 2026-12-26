@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><title>Call</title>
+<style>body{margin:0;min-height:100svh;display:grid;place-content:center;gap:18px;text-align:center;font:18px system-ui;background:#f6f1ec;color:#231f20;padding:20px}a{display:block;background:#83602c;color:#fff;text-decoration:none;font-size:26px;font-weight:700;padding:24px 34px;border-radius:16px}p{margin:0;color:#65605d}</style></head>
+<body><a id="a" hidden></a><p id="p"></p>
+<script>
+/* The number comes after the # in the link. A browser never sends that part to the website, and this page stores nothing. */
+function go(){const n=location.hash.slice(1),a=document.getElementById('a'),p=document.getElementById('p');
+ if(!/^\+?\d{7,15}$/.test(n)){a.hidden=true;p.textContent='No phone number was given.';return}
+ a.hidden=false;a.href='tel:'+n;a.textContent='Call '+n;p.textContent='Go back to your list after the call.';
+ if(/iPhone|Android/.test(navigator.userAgent))location.href=a.href}
+addEventListener('hashchange',go);go();
+</script></body></html>
